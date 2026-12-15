@@ -130,6 +130,7 @@ footer a{color:inherit}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.chhead{grid-template-columns:1fr}.num{width:52px;height:52px;font-size:22px}.team{grid-template-columns:1fr}.team .later{grid-column:auto;flex-direction:column}.score{grid-template-columns:1fr}ol.steps>li{padding-left:52px}ol.steps>li .pw,ol.steps>li table{margin-left:-38px}pre.p{padding:12px;padding-top:48px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('wb-theme'))||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-tool="cc" data-dev="pc">
@@ -150,6 +151,11 @@ footer a{color:inherit}
      <button type="button" data-pick="cc">Claude Code</button>
      <button type="button" data-pick="cx">ChatGPT Codex</button>
      <button type="button" data-pick="ag">Gemini <span data-d="pc">Antigravity</span><span data-d="mo">앱</span></button>
+    </div>
+    <h4>③ 화면 밝기</h4>
+    <div class="picker" role="group" aria-label="화면 밝기">
+     <button type="button" data-theme-pick="light">밝게</button>
+     <button type="button" data-theme-pick="dark">어둡게</button>
     </div>
     <div class="meter"><span id="prog">진행 0 / 0 단계</span><div class="bar"><i id="progbar"></i></div></div>
    </div>
@@ -1234,6 +1240,9 @@ function render(){
 }
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.pick;render()}));
 document.querySelectorAll('[data-dev-pick]').forEach(b=>b.addEventListener('click',()=>{dev=b.dataset.devPick;render()}));
+const setTheme=t=>{document.documentElement.dataset.theme=t;store.set('wb-theme',t);document.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themePick===t))};
+document.querySelectorAll('[data-theme-pick]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themePick)));
+setTheme(store.get('wb-theme','light')==='dark'?'dark':'light');
 tool=store.get('wb-tool','cc');dev=store.get('wb-dev',matchMedia('(max-width:600px)').matches?'mo':'pc');
 if(!V.app[tool])tool='cc';if(dev!=='mo')dev='pc';
 render();
