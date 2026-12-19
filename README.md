@@ -28,6 +28,10 @@
 | ChatGPT Codex | ChatGPT/Codex 데스크톱 앱, 내 PC 폴더 | ChatGPT 앱 → Codex, GitHub 저장소 (클라우드) |
 | Gemini | Antigravity, 내 PC 폴더 | Gemini 앱 (Gem · Canvas · Deep Research · 연결된 앱) + NotebookLM |
 
+## 이어지는 실습
+
+- **카카오톡·텔레그램 챗봇 만들기** (`chatbot.html`): 같은 도구로 아파트 실거래가 대시보드 데이터를 답하는 텔레그램 알림 봇·대화형 봇과 카카오톡 챗봇을 만드는 반나절(약 3시간 40분) 실습입니다.
+
 ## 참고
 
 - 실습 자료는 모두 에이전트가 만드는 **가상 데이터**입니다. 실제 업무 자료, 개인정보, API 키는 넣지 마세요.
